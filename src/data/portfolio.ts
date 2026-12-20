@@ -26,7 +26,7 @@ export const profile = {
   github: "https://github.com/SamarthML",
   linkedin: "https://www.linkedin.com/in/samarth-ml-71ba02250",
   resume: "/Samarth_ML_AI_Engineer_Resume.pdf",
-  siteUrl: "https://samarthml.vercel.app", // TODO: update after deploying to Vercel
+  siteUrl: "https://samarthml.vercel.app",
 };
 
 export const heroStats = [
