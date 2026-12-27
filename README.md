@@ -30,7 +30,6 @@ npm run build      # static export to ./out
 
 ## Before going live — TODO
 
-- [ ] When the Agentic E-commerce Support project has a public repo, add `github` and change `status` from `"Planned"`.
 - [ ] Update `siteUrl` after deploying.
 
 ## Structure

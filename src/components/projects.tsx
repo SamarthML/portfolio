@@ -10,7 +10,6 @@ const statusStyle: Record<ProjectStatus, string> = {
   Live: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
   Complete: "border-blue-400/30 bg-blue-400/10 text-blue-300",
   "Active development": "border-violet-400/30 bg-violet-400/10 text-violet-300",
-  Planned: "border-amber-400/30 bg-amber-400/10 text-amber-300",
 };
 
 function StatusBadge({ status }: { status: ProjectStatus }) {
@@ -83,7 +82,7 @@ function CaseStudy({ p, index }: { p: Project; index: number }) {
               ))}
             </div>
             <div className="mt-auto flex flex-wrap gap-2.5 pt-8">
-              {p.github ? (
+              {p.github && (
                 <a
                   href={p.github}
                   target="_blank"
@@ -92,10 +91,6 @@ function CaseStudy({ p, index }: { p: Project; index: number }) {
                 >
                   <GithubIcon /> Source code
                 </a>
-              ) : (
-                <span className="inline-flex items-center gap-2 rounded-lg border border-dashed border-white/12 px-3.5 py-2 text-sm text-zinc-500">
-                  <GithubIcon /> Repository coming soon
-                </span>
               )}
               {p.demo && (
                 <a
@@ -161,7 +156,7 @@ function CaseStudy({ p, index }: { p: Project; index: number }) {
                       </div>
                       <div>
                         <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300/80">
-                          {p.status === "Planned" ? "Planned approach" : "Solution"}
+                          Solution
                         </h4>
                         <p className="mt-2 leading-relaxed text-zinc-300">{p.solution}</p>
                       </div>
@@ -170,7 +165,7 @@ function CaseStudy({ p, index }: { p: Project; index: number }) {
                   {tab === "Architecture" && p.pipeline && (
                     <div>
                       <PipelineFlow steps={p.pipeline} />
-                      <p className="mt-6 text-sm leading-relaxed text-zinc-500">{p.solution}</p>
+                      <p className="mt-6 text-sm leading-relaxed text-zinc-500">{p.architectureNote ?? p.solution}</p>
                     </div>
                   )}
                   {tab === "Decisions" && (

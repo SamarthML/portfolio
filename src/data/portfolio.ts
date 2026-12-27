@@ -36,7 +36,7 @@ export const heroStats = [
   { value: "393", label: "backend tests in AgencyPilot AI" },
 ];
 
-export type ProjectStatus = "Live" | "Complete" | "Active development" | "Planned";
+export type ProjectStatus = "Live" | "Complete" | "Active development";
 
 export type Project = {
   id: string;
@@ -48,6 +48,8 @@ export type Project = {
   problem: string;
   solution: string;
   pipeline?: string[];
+  /** Text under the pipeline on the Architecture tab; defaults to `solution`. */
+  architectureNote?: string;
   stack: string[];
   decisions: { title: string; body: string }[];
   results?: { label: string; value: string; note?: string }[];
@@ -236,15 +238,43 @@ export const projects: Project[] = [
     id: "agentic-ecommerce-support",
     title: "Agentic E-commerce Support",
     subtitle: "LangGraph customer-support agent",
-    status: "Planned",
-    statusNote: "Design stage — no public code yet",
+    status: "Complete",
+    statusNote: "Runs locally with synthetic data. Built with Claude Code.",
     oneLiner:
-      "A customer-support agent built around LangGraph that routes requests, calls order and policy tools, and grounds answers in a product knowledge base.",
-    problem: "Support agents need to combine policy lookups, order data and judgement about when to hand off to a human.",
+      "A customer-support agent that answers order and policy questions and prepares refund requests. The LLM understands the message, Python applies the rules, and a person approves every refund.",
+    problem:
+      "Letting an LLM decide everything is risky. It can invent policies, be talked into a refund, or reveal another customer's order.",
     solution:
-      "Planned architecture: a LangGraph state graph with intent routing, tool nodes over an order database and a ChromaDB knowledge base, and Langfuse tracing. Nothing here is built or deployed yet.",
-    stack: ["Python", "LangGraph", "Groq", "ChromaDB", "FastAPI", "SQLite", "Langfuse"],
-    decisions: [],
+      "A LangGraph workflow that classifies each message and follows one of six paths. Orders and refund rules run in plain Python, policy answers must cite a checked source, and refunds pause until a person decides.",
+    pipeline: ["Chat page", "FastAPI (signed session)", "LangGraph", "One of six paths"],
+    architectureNote:
+      "Groq classifies messages and words policy answers. ChromaDB searches 22 policy sections. SQLite stores orders, refunds and saved chats. Langfuse records each step without message text.",
+    stack: ["Python", "LangGraph", "Groq", "ChromaDB", "FastAPI", "SQLite", "Langfuse", "Docker"],
+    decisions: [
+      {
+        title: "Code decides refund eligibility",
+        body: "The rules run in code, not the LLM, so the result is consistent and testable.",
+      },
+      {
+        title: "Customer identity comes from the session",
+        body: "It is never taken from the message or the LLM.",
+      },
+      {
+        title: "Refunds pause for a person",
+        body: "They pause with a LangGraph interrupt and continue after a person decides, even after a restart.",
+      },
+      {
+        title: "Policy answers are checked in code",
+        body: "Sources must be real and numbers must appear in them. Otherwise a person takes over.",
+      },
+    ],
+    results: [
+      { label: "Cases passed", value: "44/48", note: "one end-to-end run with the real model" },
+      { label: "Critical failures", value: "0", note: "no customer data leaked, no refund approved without a person" },
+      { label: "Policy questions", value: "5/8", note: "weakest area" },
+    ],
+    resultsNote: "Small synthetic set written for this project, not real customer traffic.",
+    github: "https://github.com/SamarthML/agentic-ecommerce-support",
   },
 ];
 
